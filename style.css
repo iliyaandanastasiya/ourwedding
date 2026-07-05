@@ -1,0 +1,492 @@
+:root {
+  --bg-base: #EFEAE5;
+  --bg-light: #E7E2DC;
+  --text-warm-graphite: #4A4440;
+  --text-coffee: #5A4E46;
+  --accent-gold: #D4AF37;
+  --glass-bg: rgba(255, 255, 255, 0.8);
+  --glass-border: rgba(212, 175, 55, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+  background-color: var(--bg-base);
+  color: var(--text-warm-graphite);
+  font-family: 'New Standard Old', serif;
+  line-height: 1.6;
+}
+
+@font-face {
+  font-family: "Good Vibes Pro";
+  src: url("./GoodVibesPro.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "New Standard Old";
+  src: url("./NewStandardOld.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Фоновые слои — только структура, без картинки */
+.bg-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -10;
+  pointer-events: none;
+}
+
+.bg-layer.texture {
+  z-index: -10;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.bg-layer.gradient {
+  background: linear-gradient(135deg, var(--bg-light) 0%, var(--bg-base) 100%);
+}
+
+.bg-layer.highlights {
+  background-image: 
+    radial-gradient(circle at 20% 20%, rgba(255,245,200,0.15) 0%, transparent 35%),
+    radial-gradient(circle at 80% 80%, rgba(255,245,200,0.18) 0%, transparent 40%);
+}
+
+/* Отдельное кружево — гарантированно в углу и видно */
+.lace-corner-img {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 400px;
+  height: auto;
+  z-index: 0;            /* базовый уровень: над фоном (-10), под контентом (1) */
+  pointer-events: none;  /* клики проходят сквозь кружево */
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: none;
+  opacity: 1;
+}
+
+/* Адаптив: на мобильном уменьшаем, но оставляем в углу */
+@media (max-width: 768px) {
+  .lace-corner-img {
+    width: 220px;        /* только размер, остальное берётся из основного блока */
+  }
+}
+
+.invitation-layout {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  position: relative;
+}
+
+/* Первый экран */
+.first-screen {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: block;
+  padding-top: 80px;     /* отступ, чтобы текст не наезжал на кружево */
+}
+
+.center-composition {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;            /* уже выше 1 — точно поверх кружева */
+  text-align: center;
+  width: 100%;
+  max-width: 900px;
+}
+
+.announcement {
+  font-family: 'New Standard Old', serif;
+  font-size: clamp(1.2rem, 2vw, 1.8rem);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: var(--text-coffee);
+  margin-bottom: 16px;
+}
+
+.names-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.name-first, .name-second {
+  font-family: 'Good Vibes Pro', cursive;
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 1;
+  color: var(--text-warm-graphite);
+  position: relative;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: popIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.ampersand {
+  font-family: 'Good Vibes Pro', cursive;
+  font-size: clamp(2rem, 5vw, 4rem);
+  color: var(--accent-gold);
+  filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.3));
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  animation: popIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards 0.1s;
+}
+
+.date {
+  font-family: 'New Standard Old', serif;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  color: var(--text-coffee);
+  margin-top: 12px;
+  letter-spacing: 2px;
+}
+
+.subtle-text {
+  font-family: 'New Standard Old', serif;
+  font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+  color: #7A706A;
+  margin-top: 20px;
+  max-width: 560px;
+  text-align: center;          /* <-- обязательно */
+  margin-left: auto;           /* <-- вместе с right дают центрирование блока */
+  margin-right: auto;
+}
+
+/* Панели */
+.panel {
+  padding: 3rem 1.5rem;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 0.8s ease forwards;
+  position: relative;    /* обязательно для z-index */
+  z-index: 1;             /* теперь точно выше кружева (0) */
+}
+
+.panel + .panel {
+  border-top: 1px solid rgba(212, 175, 55, 0.1);
+  margin-top: 2rem;
+}
+
+/* Матовое стекло */
+.panel-frosted {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  border-radius: 14px;
+}
+
+.panel-title {
+  font-family: 'New Standard Old', serif;
+  font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+  text-align: center;
+  color: var(--text-warm-graphite);
+  margin-bottom: 2rem;
+  letter-spacing: 2px;
+}
+
+.panel-text {
+  font-family: 'New Standard Old', serif;
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
+  color: var(--text-coffee);
+  text-align: center;
+  line-height: 1.7;
+}
+
+/* Таймер */
+.timer-container {
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.timer-item {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  padding: 1rem 0.5rem;
+  border-radius: 8px;
+  min-width: 85px;
+  text-align: center;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+}
+
+.timer-label {
+  font-family: 'New Standard Old', serif;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: #8A807A;
+  letter-spacing: 1px;
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+.timer-value {
+  font-family: 'New Standard Old', serif;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 700;
+  color: var(--text-warm-graphite);
+}
+
+/* Программа дня */
+.timeline {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: relative;
+  padding: 1.5rem 0;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(212, 175, 55, 0.3);
+  z-index: 1;
+}
+
+.time-point {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: fit-content;
+}
+
+.time-dot {
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  border: 2px solid var(--accent-gold);
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  margin-bottom: 8px;
+}
+
+.time-label {
+  font-family: 'New Standard Old', serif;
+  font-size: clamp(0.85rem, 1.4vw, 1.1rem);
+  color: var(--text-coffee);
+  font-weight: 600;
+}
+
+.time-desc {
+  font-family: 'New Standard Old', serif;
+  font-size: clamp(0.75rem, 1.2vw, 0.95rem);
+  color: #8A807A;
+  margin-top: 4px;
+  text-align: center;
+  max-width: 180px;
+}
+
+/* Место проведения */
+.location-content {
+  text-align: center;
+  position: relative;    /* обязательно для z-index */
+  z-index: 1;             /* выше кружева */
+}
+
+.location-name {
+  font-family: 'Good Vibes Pro', cursive;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: var(--text-warm-graphite);
+  margin-bottom: 0.5rem;
+}
+
+.location-address {
+  font-family: 'New Standard Old', serif;
+  font-size: clamp(1rem, 1.5vw, 1.3rem);
+  color: var(--text-coffee);
+  line-height: 1.5;
+}
+
+/* Кнопка RSVP */
+.rsvp-panel {
+  text-align: center;
+  padding-bottom: 3rem;
+  position: relative;    /* обязательно для z-index */
+  z-index: 1;             /* выше кружева */
+}
+
+.rsvp-button {
+  display: inline-block;
+  padding: 1rem 2.8rem;
+  background: transparent;
+  color: var(--accent-gold);
+  font-family: 'New Standard Old', serif;
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-decoration: none;
+  border: 1px solid var(--accent-gold);
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.rsvp-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(212, 175, 55, 0.1);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.rsvp-button:hover {
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+}
+
+.rsvp-button:hover::before {
+  opacity: 1;
+  background: var(--accent-gold);
+}
+
+.rsvp-button:active {
+  transform: scale(0.98);
+}
+
+/* Анимации */
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .lace-corner-img {
+    width: 220px;
+  }
+
+  .announcement {
+    font-size: 0.9rem;          /* ещё меньше */
+    letter-spacing: 1.5px;      /* плотнее, чтобы не рассыпалось */
+  }
+
+  .name-first,
+  .name-second {
+    font-size: 3.2rem;
+  }
+
+  .ampersand {
+    font-size: 2.2rem;
+  }
+
+  .date {
+    font-size: 1.6rem;
+  }
+
+  .panel {
+    padding: 2rem 1rem;
+  }
+
+  .first-screen {
+    padding-top: 60px;
+    display: block;
+  }
+
+  .timeline {
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    padding: 0;
+  }
+
+  .timeline::before {
+    display: none;
+  }
+
+  .time-point {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 480px;
+    text-align: left;
+    gap: 1rem;
+  }
+
+  .time-dot {
+    margin: 0;
+    flex-shrink: 0;
+  }
+
+  .time-label,
+  .time-desc {
+    text-align: left;
+  }
+
+  .time-desc {
+    max-width: none;
+  }
+
+  .timer-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .timer-item {
+    min-width: 180px;
+  }
+
+  .subtle-text {
+    max-width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}

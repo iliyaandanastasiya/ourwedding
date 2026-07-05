@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Илья & Анастасия — Свадебное приглашение</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+   <!-- Только твоё кружево, без тестовых заглушек -->
+  <img src="./lace-corner.png" alt="" class="lace-corner-img">
+
+  <!-- Фоновые слои -->
+  <div class="bg-layer texture"></div>
+  <div class="bg-layer gradient"></div>
+  <div class="bg-layer highlights"></div>
+
+  <main class="invitation-layout">
+    <!-- Первый экран -->
+    <section class="first-screen" id="first-screen">
+      <div class="center-composition">
+        <h2 class="announcement">МЫ ЖЕНИМСЯ</h2>
+        <div class="names-block">
+          <h1 class="name-first">Илья</h1>
+          <div class="ampersand">&amp;</div>
+          <h1 class="name-second">Анастасия</h1>
+        </div>
+        <p class="date">30 августа 2026</p>
+        <p class="subtle-text">Мы будем счастливы разделить этот день вместе с вами</p>
+      </div>
+    </section>
+
+    <!-- Таймер (в блоке матового стекла) -->
+    <section class="panel panel-frosted">
+      <h3 class="panel-title">До нашей свадьбы осталось</h3>
+      <div class="timer-container" id="timer"></div>
+    </section>
+
+    <!-- Программа дня -->
+    <section class="panel panel-frosted">
+      <h3 class="panel-title">Программа дня</h3>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <!-- Место проведения -->
+    <section class="panel panel-frosted">
+      <h3 class="panel-title">Место проведения</h3>
+      <div class="location-content">
+        <p class="location-name">«Земские имения»</p>
+        <p class="location-address">Посёлок Поплавский<br>улица Земская<br>земельный участок 1</p>
+      </div>
+    </section>
+
+    <!-- Дресс-код -->
+    <section class="panel panel-frosted">
+      <h3 class="panel-title">Дресс-код</h3>
+      <p class="panel-text">Будем рады видеть вас в праздничных и нарядных образах.</p>
+    </section>
+
+    <!-- RSVP (кнопка) -->
+    <section class="panel rsvp-panel">
+      <h3 class="panel-title">Подтверждение присутствия</h3>
+      <p class="panel-text" style="margin-bottom: 1.5rem;">Пожалуйста, подтвердите своё присутствие до 10 августа.</p>
+      <a href="https://forms.yandex.ru/u/6a42a58e84227c4e5842ad5e" class="rsvp-button" target="_blank" rel="noopener">ПОДТВЕРДИТЬ ПРИСУТСТВИЕ</a>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
